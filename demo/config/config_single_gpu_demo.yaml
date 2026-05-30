@@ -1,0 +1,48 @@
+swanlab: false
+
+project:
+  name: "agentic-rag-single-gpu-demo"
+  description: "Single-GPU retrieval-augmented fine-tuning demo"
+  output_dir: "demo_runs"
+
+experiment:
+  name: "single-gpu-agentic-rag-demo"
+  random_seed: 42
+
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+
+dataset:
+  name: "mini-demo"
+  num_eval: 4
+
+training:
+  learning_rate: 0.00005
+  train_steps: 72
+  gradient_accumulation_steps: 1
+  max_seq_length: 384
+  max_grad_norm: 1.0
+  weight_decay: 0.0
+  save_interval: 12
+  torch_dtype: "bfloat16"
+  use_lora: true
+  use_4bit: false
+
+  generation:
+    max_new_tokens: 48
+
+lora:
+  r: 16
+  lora_alpha: 32
+  target_modules:
+    - "q_proj"
+    - "v_proj"
+    - "k_proj"
+    - "o_proj"
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+qlora:
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: false
